@@ -1,174 +1,73 @@
 <?php
-
-
-// ==========================================
-// 1. FORMAT PRICE
-// ==========================================
-
-function formatPrice($price, $currency = "đ", $decimals = 0)
-{
-    return number_format(
-        $price,
-        $decimals,
-        ",",
-        "."
-    ) . " " . $currency;
+function formatPrice($price, $currency = 'đ', $decimals = 0) {
+    return number_format((float)$price, (int)$decimals, ',', '.') . ' ' . $currency;
 }
 
-
-// ==========================================
-// 2. GET TOTAL QUANTITY
-// ==========================================
-
-function getTotalQuantity($products)
-{
+function getTotalQuantity($products) {
     $total = 0;
-
-    foreach ($products as $product) {
-
-        $total += $product["quantity"];
-
+    foreach ($products as $item) {
+        if (isset($item['quantity'])) {
+            $total += (int)$item['quantity'];
+        }
     }
-
     return $total;
 }
 
+function getTotalPrice($products) {
+    $totalPrice = 0;
+    foreach ($products as $item) {
+        if (isset($item['quantity']) && isset($item['price'])) {
+            $totalPrice += (int)$item['quantity'] * (float)$item['price'];
+        }
+    }
+    return $totalPrice;
+}
 
-// ==========================================
-// 3. GET TOTAL PRICE
-// ==========================================
+function showProductTable($products, $currency = 'đ', $decimals = 0) {
+    if (empty($products)) {
+        echo '<p class="text-muted mb-0">Không có sản phẩm nào.</p>';
+        return;
+    }
 
-function getTotalPrice($products)
-{
-    $total = 0;
+    $totalQuantity = getTotalQuantity($products);
+    $totalPrice = getTotalPrice($products);
 
+    echo '<div class="table-responsive">';
+    echo '<table class="table table-bordered table-striped table-hover align-middle mb-0 bg-white">';
+    echo '<thead class="table-dark">';
+    echo '<tr>';
+    echo '<th class="text-center" style="width: 60px;">STT</th>';
+    echo '<th>Mã SP (ID)</th>';
+    echo '<th>Tên sản phẩm</th>';
+    echo '<th class="text-end">Số lượng</th>';
+    echo '<th class="text-end">Giá nhập</th>';
+    echo '<th class="text-end">Thành tiền</th>';
+    echo '</tr>';
+    echo '</thead>';
+    echo '<tbody>';
+
+    $stt = 1;
     foreach ($products as $product) {
-
-        $total +=
-            $product["quantity"]
-            *
-            $product["price"];
-
+        $subTotal = (int)$product['quantity'] * (float)$product['price'];
+        echo '<tr>';
+        echo '<td class="text-center">' . $stt++ . '</td>';
+        echo '<td>' . htmlspecialchars($product['id']) . '</td>';
+        echo '<td>' . htmlspecialchars($product['proname']) . '</td>';
+        echo '<td class="text-end">' . (int)$product['quantity'] . '</td>';
+        echo '<td class="text-end">' . formatPrice($product['price'], $currency, $decimals) . '</td>';
+        echo '<td class="text-end">' . formatPrice($subTotal, $currency, $decimals) . '</td>';
+        echo '</tr>';
     }
 
-    return $total;
+    echo '</tbody>';
+    echo '<tfoot class="table-secondary fw-bold">';
+    echo '<tr>';
+    echo '<td colspan="3" class="text-end">Tổng cộng:</td>';
+    echo '<td class="text-end">' . $totalQuantity . '</td>';
+    echo '<td></td>';
+    echo '<td class="text-end text-danger">' . formatPrice($totalPrice, $currency, $decimals) . '</td>';
+    echo '</tr>';
+    echo '</tfoot>';
+    echo '</table>';
+    echo '</div>';
 }
-
-
-// ==========================================
-// 4. SHOW PRODUCT TABLE
-// ==========================================
-
-function showProductTable(
-    $products,
-    $tableTitle,
-    $currency = "đ",
-    $decimals = 0
-)  {
-
-    echo "<section class='mb-5'>";
-
-
-    // Tiêu đề bảng
-    echo "
-        <h4 class='table-title'>
-            $tableTitle
-        </h4>
-    ";
-
-
-    // Mở bảng
-    echo "
-        <table class='table table-bordered table-hover table-striped align-middle'>
-    ";
-
-
-    // Header bảng
-    echo "
-        <thead class='table-dark'>
-
-            <tr>
-
-                <th width='50'>
-                    STT
-                </th>
-
-                <th width='120'>
-                    Mã SP
-                </th>
-
-                <th>
-                    Tên sản phẩm
-                </th>
-
-                <th width='120'>
-                    Số lượng
-                </th>
-
-                <th width='180' class='text-end'>
-                    Giá nhập
-                </th>
-
-            </tr>
-
-        </thead>
-    ";
-
-
-    // Body
-    echo "<tbody>";
-
-
-    foreach ($products as $key => $product) {
-
-        echo "
-
-            <tr>
-
-                <td>
-                    " . ($key + 1) . "
-                </td>
-
-                <td>
-                    " . $product["id"] . "
-                </td>
-
-                <td>
-                    " . $product["proname"] . "
-                </td>
-
-                <td class='text-center'>
-                    " . $product["quantity"] . "
-                </td>
-
-                <td class='text-end'>
-                    "
-                    .
-                    formatPrice(
-                        $product["price"],
-                        $currency,
-                        $decimals
-                    )
-                    .
-                    "
-                </td>
-
-            </tr>
-
-        ";
-    }
-}
-
-    echo "</tbody>";
-
-
-    // Footer bảng
-    echo "
-
-        <tfoot>
-
-            <tr>
-
-                <td
-                    colspan='3'
-    

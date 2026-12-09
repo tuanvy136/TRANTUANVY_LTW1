@@ -18,9 +18,9 @@
             </div>
             <div class="col-md-4 mb-3">
                 <h6 class="fw-bold text-white">Thông tin sinh viên</h6>
-                <p class="text-secondary mb-1">Họ tên: Nguyễn Thị Tố Uyên</p>
-                <p class="text-secondary mb-1">MSSV: 2125110094</p>
-                <p class="text-secondary mb-0">Email: nguyenthitouyen040907@gmail.com</p>
+                <p class="text-secondary mb-1">Họ tên:TRAN TUAN VY</p>
+                <p class="text-secondary mb-1">MSSV:2125110086</p>
+                <p class="text-secondary mb-0">Email: vyt62162@gmail.com</p>
             </div>
         </div>
         <hr class="border-secondary my-2">

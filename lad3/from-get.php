@@ -33,7 +33,7 @@ if ($isSubmitted) {
         $errors[] = 'Vui lòng chọn lớp hợp lệ.';
     }
 }
-require __DIR__ . "/includes/header.php";
+require __DIR__ . "/includes/hearders.php";
 ?>
 
 <main class="container my-4">
