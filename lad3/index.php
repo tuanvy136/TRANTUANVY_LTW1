@@ -1,128 +1,44 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lập trình web 1 - PHP&amp;MySQL - Lab 3</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        .lorem-box {
-            background-color: #e9ecef;
-            padding: 18px 20px;
-            margin-bottom: 16px;
-            border-radius: 4px;
-        }
-        .lorem-box h2 {
-            font-size: 1.15rem;
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
-        .lorem-box p {
-            font-size: 0.85rem;
-            color: #495057;
-            margin-bottom: 0;
-        }
-        .site-footer {
-            background-color: #212529;
-            color: #f8f9fa;
-            font-size: 0.85rem;
-        }
-        .site-footer a {
-            color: #adb5bd;
-            text-decoration: none;
-        }
-        .site-footer a:hover {
-            color: #ffffff;
-        }
-    </style>
-</head>
-<body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark py-2">
-        <div class="container">
-            <a class="navbar-brand fw-semibold fs-6" href="#">Navbar scroll</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navDemo">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navDemo">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0 small">
-                    <li class="nav-item">
-                        <a class="nav-link active" href="#">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Liên kết 1</a>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
-                            Liên kết 2
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-dark">
-                            <li><a class="dropdown-item" href="#">Mục con 1</a></li>
-                            <li><a class="dropdown-item" href="#">Mục con 2</a></li>
-                        </ul>
-                    </li>
-                </ul>
-                <form class="d-flex" role="search" onsubmit="return false;">
-                    <input class="form-control form-control-sm me-2" type="search" placeholder="Nhập...">
-                    <button class="btn btn-outline-success btn-sm" type="submit">Tìm</button>
-                </form>
-            </div>
-        </div>
-    </nav>
-    
+<?php
+require __DIR__ . "/includes/header.php";
+require_once __DIR__ . "/functions/common.php";
+
+$laptops = [
+    ['id' => 'LT01', 'proname' => 'Dell Inspiron 15 3520', 'quantity' => 12, 'price' => 14500000],
+    ['id' => 'LT02', 'proname' => 'Asus Vivobook 15 X1504', 'quantity' => 8, 'price' => 13200000],
+    ['id' => 'LT03', 'proname' => 'HP Pavilion 15 eg2082TU', 'quantity' => 10, 'price' => 16800000],
+    ['id' => 'LT04', 'proname' => 'Lenovo IdeaPad Slim 3', 'quantity' => 15, 'price' => 12900000],
+    ['id' => 'LT05', 'proname' => 'Acer Aspire 5 A515', 'quantity' => 9, 'price' => 13900000],
+    ['id' => 'LT06', 'proname' => 'MacBook Air M1 2020 8GB/256GB', 'quantity' => 6, 'price' => 18500000],
+    ['id' => 'LT07', 'proname' => 'MSI Modern 14 C13M', 'quantity' => 11, 'price' => 14200000],
+    ['id' => 'LT08', 'proname' => 'Dell Vostro 3530 i5', 'quantity' => 7, 'price' => 15900000],
+    ['id' => 'LT09', 'proname' => 'Asus TUF Gaming F15', 'quantity' => 5, 'price' => 19900000],
+    ['id' => 'LT10', 'proname' => 'Lenovo ThinkPad E14 Gen 5', 'quantity' => 4, 'price' => 21500000],
+];
+
+$accessories = [
+    ['id' => 'PK01', 'proname' => 'Chuột không dây Logitech M331', 'quantity' => 30, 'price' => 320000],
+    ['id' => 'PK02', 'proname' => 'Bàn phím cơ DareU EK87', 'quantity' => 20, 'price' => 550000],
+    ['id' => 'PK03', 'proname' => 'Tai nghe chụp tai Sony WH-CH520', 'quantity' => 15, 'price' => 1150000],
+    ['id' => 'PK04', 'proname' => 'Đế tản nhiệt Laptop Cooler Master', 'quantity' => 18, 'price' => 420000],
+    ['id' => 'PK05', 'proname' => 'Cáp chuyển đổi USB-C sang HDMI Ugreen', 'quantity' => 25, 'price' => 280000],
+    ['id' => 'PK06', 'proname' => 'Balo Laptop 15.6 inch Targus', 'quantity' => 14, 'price' => 650000],
+    ['id' => 'PK07', 'proname' => 'Ổ cứng di động WD Elements 1TB', 'quantity' => 10, 'price' => 1490000],
+    ['id' => 'PK08', 'proname' => 'USB Kingston DataTraveler 64GB', 'quantity' => 40, 'price' => 180000],
+    ['id' => 'PK09', 'proname' => 'Lót chuột cỡ lớn Gaming RGB', 'quantity' => 22, 'price' => 150000],
+    ['id' => 'PK10', 'proname' => 'Webcam Logitech C270 HD', 'quantity' => 12, 'price' => 590000],
+];
+?>
+
     <main class="container my-4">
-        <div class="lorem-box">
-            <h2>Lorem ipsum dolor sit amet.</h2>
-            <p>
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam id quasi voluptas saepe! Quasi repellat aliquid est dolorum quidem tenetur error ad similique, molestiae non, iste exercitationem suscipit ex minima molestiae corrupti eligendi quibusdam voluptatum facilis nobis et ducimus esse! Rerum sapiente ut asperiores laudantium, aut quis quam nisi accusamus explicabo vero numquam maxime, neque obcaecati, iusto incidunt eligendi ab voluptas eum. Consequuntur voluptate voluptatum totam pariatur nostrum asperiores deserunt consectetur ipsa iste delectus! Iusto, totam hic suscipit est earum magni quisquam blanditiis eveniet numquam eum laboriosam sed tempora unde ipsum delectus mollitia sequi dolorem explicabo. Harum in minima possimus!
-            </p>
-        </div>
+        <section class="lorem-box mb-4">
+            <h2 class="mb-3">Danh sách sản phẩm - Nhóm Laptop</h2>
+            <?php showProductTable($laptops); ?>
+        </section>
 
-        <div class="lorem-box">
-            <h2>Lorem ipsum dolor sit amet.</h2>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam id quasi voluptas saepe! Quasi repellat aliquid est dolorum quidem tenetur error ad similique, molestiae non, iste exercitationem suscipit ex minima molestiae corrupti eligendi quibusdam voluptatum facilis nobis et ducimus esse! Rerum sapiente ut asperiores laudantium, aut quis quam nisi accusamus explicabo vero numquam maxime, neque obcaecati, iusto incidunt eligendi ab voluptas eum. Consequuntur voluptate voluptatum totam pariatur nostrum asperiores deserunt consectetur ipsa iste delectus! Iusto, totam hic suscipit est earum magni quisquam blanditiis eveniet numquam eum laboriosam sed tempora unde ipsum delectus mollitia sequi dolorem explicabo. Harum in minima possimus!
-            </p>
-        </div>
-
-        <div class="lorem-box">
-            <h2>Lorem ipsum dolor sit amet.</h2>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam id quasi voluptas saepe! Quasi repellat aliquid est dolorum quidem tenetur error ad similique, molestiae non, iste exercitationem suscipit ex minima molestiae corrupti eligendi quibusdam voluptatum facilis nobis et ducimus esse! Rerum sapiente ut asperiores laudantium, aut quis quam nisi accusamus explicabo vero numquam maxime, neque obcaecati, iusto incidunt eligendi ab voluptas eum. Consequuntur voluptate voluptatum totam pariatur nostrum asperiores deserunt consectetur ipsa iste delectus! Iusto, totam hic suscipit est earum magni quisquam blanditiis eveniet numquam eum laboriosam sed tempora unde ipsum delectus mollitia sequi dolorem explicabo. Harum in minima possimus!
-            </p>
-        </div>
+        <section class="lorem-box mb-4">
+            <h2 class="mb-3">Danh sách sản phẩm - Nhóm Phụ kiện máy tính</h2>
+            <?php showProductTable($accessories, 'VNĐ', 2); ?>
+        </section>
     </main>
 
-    <footer class="site-footer pt-4 pb-3 mt-4">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-4 mb-3">
-                    <h6 class="fw-bold text-white">Website PHP</h6>
-                    <p class="text-secondary mb-0">
-                        Website thực hành môn PHP, sử dụng Bootstrap 5 và kỹ thuật nhúng file với include, require.
-</p>
-                </div>
-                <div class="col-md-4 mb-3">
-                    <h6 class="fw-bold text-white">Liên kết</h6>
-                    <ul class="list-unstyled mb-0">
-                        <li><a href="#">Liên kết 1</a></li>
-                        <li><a href="#">Liên kết 2</a></li>
-                        <li><a href="#">Liên kết 3</a></li>
-                        <li><a href="#">Liên kết 4</a></li>
-                    </ul>
-                </div>
-                <div class="col-md-4 mb-3">
-                    <h6 class="fw-bold text-white">Thông tin sinh viên</h6>
-                    <p class="text-secondary mb-1">Họ tên: tran tuanvy</p>
-                    <p class="text-secondary mb-1">MSSV: 21251100986</p>
-                    <p class="text-secondary mb-0">email:trantuanvy13062006@gmail.com</p>
-                </div>
-            </div>
-            <hr class="border-secondary my-2">
-            <p class="text-center text-secondary small mb-0">&copy; 2026 Website PHP. All Rights Reserved.</p>
-        </div>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    
-</body>
-</html>
+<?php require __DIR__ . "/includes/footer.php"; ?>

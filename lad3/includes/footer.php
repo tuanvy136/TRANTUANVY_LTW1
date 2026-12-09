@@ -1,109 +1,32 @@
-<footer class="footer">
-
+<footer class="site-footer pt-4 pb-3 mt-4">
     <div class="container">
-
         <div class="row">
-
-            <!-- Cột 1 -->
-            <div class="col-md-4">
-
-                <h5>Website PHP</h5>
-
-                <p>
-                    Website thực hành môn PHP,
-                    sử dụng Bootstrap 5 và kỹ thuật
-                    nhúng file vào PHP.
+            <div class="col-md-4 mb-3">
+                <h6 class="fw-bold text-white">Website PHP</h6>
+                <p class="text-secondary mb-0">
+                    Website thực hành môn PHP, sử dụng Bootstrap 5 và kỹ thuật nhúng file với include, require.
                 </p>
-
             </div>
-
-
-            <!-- Cột 2 -->
-            <div class="col-md-4">
-
-                <h5>Liên kết</h5>
-
-                <ul>
-
-                    <li>
-                        <a href="index.php">
-                            Liên kết 1
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="#">
-                            Liên kết 2
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="about.php">
-                            Giới thiệu<u></u>
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="#  ">
-                            Liên kết 4  
-                        </a>
-                    </li>
-                    <li>
-                        <a href="index2.php">
-                            Danh sach sv
-                        </a>
-                    </li>
-                    <li>
-                        <a href="form-get.php">
-                            Form Get
-                        </a>
-                    </li>
+            <div class="col-md-4 mb-3">
+                <h6 class="fw-bold text-white">Liên kết</h6>
+                <ul class="list-unstyled mb-0">
+                    <li><a href="#">Liên kết 1</a></li>
+                    <li><a href="#">Liên kết 2</a></li>
+                    <li><a href="#">Liên kết 3</a></li>
+                    <li><a href="#">Liên kết 4</a></li>
                 </ul>
-
             </div>
-
-
-            <!-- Cột 3 -->
-            <div class="col-md-4">
-
-                <h5>Thông tin sinh viên</h5>
-
-                <p>
-                    Họ tên:trantuanvy
-                </p>
-
-                <p>
-                    MSSV: 2125110086
-                </p>
-
-                <p>
-                    Email: trantuanvy13062006@gmail.com
-                </p>
-
+            <div class="col-md-4 mb-3">
+                <h6 class="fw-bold text-white">Thông tin sinh viên</h6>
+                <p class="text-secondary mb-1">Họ tên: Nguyễn Thị Tố Uyên</p>
+                <p class="text-secondary mb-1">MSSV: 2125110094</p>
+                <p class="text-secondary mb-0">Email: nguyenthitouyen040907@gmail.com</p>
             </div>
-
         </div>
-
-
-        <hr>
-
-
-        <div class="copyright">
-
-            © 2026 Website PHP. All Rights Reserved.
-
-        </div>
-
+        <hr class="border-secondary my-2">
+        <p class="text-center text-secondary small mb-0">&copy; 2026 Website PHP. All Rights Reserved.</p>
     </div>
-
 </footer>
-
-
-<!-- Bootstrap JavaScript -->
-<script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
-</script>
-
-
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
