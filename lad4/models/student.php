@@ -1,11 +1,11 @@
 <?php
 
-class student
+class Student
 {
     public ?int $id = null;
     public string $studentCode;
     public string $fullName;
-    public ?string $phone;
+    public ?string $phone = null;
     public string $gender;
     public ?string $createdAt = null;
 

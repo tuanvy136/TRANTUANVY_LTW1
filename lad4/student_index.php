@@ -1,20 +1,18 @@
 <?php
 require_once __DIR__ . "/dao/studentDAO.php";
-
-$studentDAO = new studentDAO();
+$studentDAO = new StudentDAO();
 $students = $studentDAO->getAll();
-
 require_once __DIR__ . "/includes/header.php";
 ?>
-
 <main class="container my-5">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="mb-0">Danh sách sinh viên</h2>
-        <a href="student_add.php" class="btn btn-primary">Thêm sinh viên</a>
-    </div>
-
-    <div class="table-responsive">
-        <table class="table table-bordered table-hover align-middle">
+    <section class="mb-5">
+        <div class="d-flex justify-content-between mb-3">
+            <h4>Danh sách sinh viên</h4>
+            <a href="#" class="btn btn-primary">
+                Thêm sinh viên
+            </a>
+        </div>
+        <table class="table table-bordered table-hover">
             <thead class="table-dark">
                 <tr>
                     <th>STT</th>
@@ -22,39 +20,38 @@ require_once __DIR__ . "/includes/header.php";
                     <th>Họ và tên</th>
                     <th>Điện thoại</th>
                     <th>Giới tính</th>
-                    <th>Thao tác</th>
+                    <th width="180">Thao tác</th>
                 </tr>
             </thead>
             <tbody>
-                <?php if (!empty($students)): ?>
-                    <?php foreach ($students as $index => $student): ?>
-                        <tr>
-                            <td><?= $index + 1 ?></td>
-                            <td><?= htmlspecialchars($student->studentCode) ?></td>
-                            <td><?= htmlspecialchars($student->fullName) ?></td>
-                            <td><?= htmlspecialchars($student->phone ?? '') ?></td>
-                            <td><?= htmlspecialchars($student->gender) ?></td>
-                            <td>
-                                <a href="student_detail.php?id=<?= $student->id ?>" class="btn btn-info btn-sm text-white">Chi tiết</a>
-                                <a href="student_edit.php?id=<?= $student->id ?>" class="btn btn-warning btn-sm">Sửa</a>
-                                <a href="student_delete.php?id=<?= $student->id ?>"
-                                   class="btn btn-danger btn-sm"
-                                   onclick="return confirm('Bạn có chắc muốn xóa sinh viên này?');">Xóa</a>
-                            </td>
-                        </tr>
-                    <?php endforeach; ?>
-                <?php else: ?>
+                <?php
+                foreach ($students as $key => $student) {
+                    ?>
                     <tr>
-                        <td colspan="6" class="text-center">Chưa có sinh viên nào.</td>
+                        <td><?= ($key + 1); ?></td>
+                        <td><?= $student->studentCode; ?></td>
+                        <td><?= $student->fullName; ?></td>
+                        <td><?= $student->phone; ?></td>
+                        <td><?= $student->gender; ?></td>
+                        <td>
+                            <a href="#" class="btn btn-info btn-sm">
+                                Chi tiết
+                            </a>
+                            <a href="# " class="btn btn-warning btn-sm">
+                                Sửa
+                            </a>
+                            <a href="# " class="btn btn-danger btn-sm">
+                                Xóa
+                            </a>
+                        </td>
                     </tr>
-                <?php endif; ?>
+                    <?php
+                }
+                ?>
             </tbody>
         </table>
-    </div>
+    </section>
 </main>
-
 <?php
-if (file_exists(__DIR__ . "/includes/footer.php")) {
-    require_once __DIR__ . "/includes/footer.php";
-}
+require_once __DIR__ . "/includes/footer.php";
 ?>

@@ -1,13 +1,14 @@
+
 <?php
 
-class database
+class Database
 {
     private string $host = "localhost";
     private string $username = "root";
     private string $password = "";
-    private string $database = "trantuanvy_mydb1"; // Đổi thành tên CSDL của bạn
+    private string $database = "trantuanvy_mydb1";
 
-    public function getConnection(): mysqli
+    public function getConnection()
     {
         $conn = new mysqli(
             $this->host,
@@ -21,6 +22,7 @@ class database
         }
 
         $conn->set_charset("utf8mb4");
+
         return $conn;
     }
 }
